@@ -76,7 +76,18 @@ export default function Navbar() {
           </div>
 
           {/* Right actions */}
-          <div className="hidden md:flex items-center gap-2.5 shrink-0">
+          <div className="hidden md:flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
+              className="flex items-center gap-2 px-3 py-2 rounded-full text-xs mono glass hover:border-sky-400/60 transition-colors cursor-pointer"
+              title="Open command palette (Ctrl+K)"
+            >
+              <span style={{ color: "var(--muted)" }}>Quick Jump</span>
+              <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-white/10 border border-white/10 text-sky-400">
+                Ctrl K
+              </kbd>
+            </button>
             <button
               type="button"
               onClick={() => setShowResume(true)}
