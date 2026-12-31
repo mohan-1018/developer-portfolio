@@ -50,7 +50,7 @@ export function Footer() {
             <FaGithub className="w-6 h-6" />
           </a>
           <a
-            href="https://www.linkedin.com/in/mr-mohanram-chandrasekaran-3a282a41a"
+            href="https://www.linkedin.com/in/mohanram-c"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-white hover:scale-110 transition-all"
