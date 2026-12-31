@@ -1,163 +1,171 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowRight, Download, User } from "lucide-react";
 import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowDownRight, Download, ShieldCheck, Cpu } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+
+const ROLES = [
+  "Embedded IoT & ESP32 Engineer",
+  "AI / ML Systems Builder",
+  "Full-Stack Web Developer",
+];
 
 export default function Hero() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isMounted, setIsMounted] = useState(false);
+  const [roleIdx, setRoleIdx] = useState(0);
 
   useEffect(() => {
-    setIsMounted(true);
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({
-        x: e.clientX / window.innerWidth,
-        y: e.clientY / window.innerHeight,
-      });
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+    const id = setInterval(() => {
+      setRoleIdx((i) => (i + 1) % ROLES.length);
+    }, 2800);
+    return () => clearInterval(id);
   }, []);
 
   return (
     <section
-      id="hero"
-      className="relative min-h-screen pt-32 pb-20 px-6 overflow-hidden flex items-center"
+      id="top"
+      className="relative min-h-[92vh] pt-28 pb-14 px-5 md:px-8 flex items-center"
     >
-      {/* Starfield Parallax Effect */}
-      {isMounted && (
-        <div className="absolute inset-0 pointer-events-none z-0">
-          {[...Array(100)].map((_, i) => {
-            const speed = (i % 5 + 1) * 20;
-            return (
-              <motion.div
-                key={i}
-                className="star"
-                initial={{
-                  left: `${Math.random() * 100}%`,
-                  top: `${Math.random() * 100}%`,
-                  opacity: Math.random(),
-                  width: Math.random() * 2 + 1,
-                  height: Math.random() * 2 + 1,
-                }}
-                animate={{
-                  x: (mousePosition.x - 0.5) * speed,
-                  y: (mousePosition.y - 0.5) * speed,
-                }}
-                transition={{ type: "spring", stiffness: 50, damping: 20 }}
-              />
-            );
-          })}
-        </div>
-      )}
-
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10 w-full">
-        <div>
+      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
+        {/* Left Copy */}
+        <div className="lg:col-span-7 space-y-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border border-blue-500/20 text-blue-400 text-xs font-semibold mb-6"
+            transition={{ duration: 0.45 }}
+            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass text-xs font-semibold mono"
           >
-            <span className="flex h-2 w-2 rounded-full bg-blue-500 animate-ping"></span>
-            Available for Internships
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-emerald-400">Open to Internships</span>
+            <span style={{ color: "var(--muted)" }}>• ECE • IoT • Software</span>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-6xl lg:text-8xl font-extrabold leading-none mb-6 tracking-tighter"
+            transition={{ duration: 0.5, delay: 0.08 }}
           >
-            Hi, I'm <span className="gradient-text">Mohan Ram.</span>
-          </motion.h1>
+            <p className="text-sm mono uppercase tracking-[0.22em] mb-3" style={{ color: "var(--muted)" }}>
+              Hello, I&apos;m
+            </p>
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.03]">
+              Mohanram <span className="gradient-text">C</span>
+            </h1>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-xl lg:text-2xl font-light text-gray-300 mb-8 max-w-lg"
-          >
-            Electronics & Communication Engineering Student |{" "}
-            <span className="text-blue-400 font-medium">Software Developer</span> | AI & Data Analytics Enthusiast
-          </motion.h2>
-          
+            <div className="h-10 mt-3 overflow-hidden flex items-center">
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={roleIdx}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{ duration: 0.35 }}
+                  className="text-lg sm:text-2xl font-semibold text-sky-400 mono"
+                >
+                  {ROLES[roleIdx]}
+                </motion.p>
+              </AnimatePresence>
+            </div>
+          </motion.div>
+
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-gray-400 mb-8 max-w-lg"
+            transition={{ duration: 0.5, delay: 0.16 }}
+            className="text-base sm:text-lg leading-relaxed max-w-2xl"
+            style={{ color: "var(--muted)" }}
           >
-            Building innovative solutions by combining engineering, programming, and intelligent technologies.
+            B.E. Electronics &amp; Communication Engineering student at{" "}
+            <strong style={{ color: "var(--text)" }}>M. Kumarasamy College of Engineering, Karur</strong>.
+            I build real-time hardware + AI systems — from <span className="text-sky-400 font-medium">ESP32 sensor nodes</span> and{" "}
+            <span className="text-emerald-400 font-medium">Random Forest fault prediction</span> to{" "}
+            <span className="text-indigo-400 font-medium">Spring Boot &amp; React</span> web platforms.
           </motion.p>
 
+          {/* CTAs */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex flex-wrap gap-4 mb-12"
+            transition={{ duration: 0.5, delay: 0.24 }}
+            className="flex flex-wrap items-center gap-3 pt-2"
           >
             <a
               href="#projects"
-              className="px-8 py-4 rounded-xl bg-blue-600 text-white font-bold flex items-center gap-2 transition-all hover:scale-105 hover:bg-blue-700 shadow-xl shadow-blue-500/20 overflow-hidden group"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-bold text-sm shadow-lg shadow-sky-500/25 hover:scale-[1.03] active:scale-[0.98] transition-transform"
             >
-              View Projects
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              Explore Projects
+              <ArrowDownRight className="w-4 h-4" />
             </a>
             <a
               href="/resume.jpg"
-              target="_blank"
-              rel="noopener noreferrer"
-              download="Mohan_Ram_Resume.jpg"
-              className="px-8 py-4 rounded-xl glass border border-white/10 text-white font-bold flex items-center gap-2 transition-all hover:border-blue-500/50 hover:bg-blue-500/5"
+              download="Mohanram_C_Resume.jpg"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl glass font-bold text-sm hover:border-sky-400/60 transition-colors"
             >
-              <Download className="w-5 h-5" />
+              <Download className="w-4 h-4 text-sky-400" />
               Resume
             </a>
+            <div className="flex items-center gap-2 ml-1">
+              <a
+                href="https://github.com/mohan-1018"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                className="w-11 h-11 rounded-xl glass flex items-center justify-center hover:border-sky-400/60 hover:text-sky-400 transition-colors"
+              >
+                <FaGithub className="w-5 h-5" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/mohanram-c"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="w-11 h-11 rounded-xl glass flex items-center justify-center hover:border-sky-400/60 hover:text-sky-400 transition-colors"
+              >
+                <FaLinkedin className="w-5 h-5" />
+              </a>
+            </div>
           </motion.div>
         </div>
 
-        {/* Animated Avatar / Abstract Element */}
+        {/* Right Portrait Showcase */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative flex justify-center lg:justify-end"
+          transition={{ duration: 0.65, delay: 0.12 }}
+          className="lg:col-span-5 flex justify-center"
         >
-          <div className="relative w-80 h-80 lg:w-[500px] lg:h-[500px] animate-pulse [animation-duration:4s]">
-            <div className="absolute inset-0 rounded-full border border-blue-500/20 animate-pulse"></div>
-            <div className="absolute inset-4 rounded-full border border-purple-500/10 animate-spin [animation-duration:15s]"></div>
-
-            <div className="absolute inset-8 circuit-animate opacity-20 pointer-events-none">
-              <svg viewBox="0 0 100 100" className="w-full h-full text-blue-400">
-                <path
-                  d="M10 50 Q 50 10 90 50 Q 50 90 10 50"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="0.5"
+          <div className="relative w-72 sm:w-80 md:w-[340px] aspect-[3/4]">
+            {/* Rotating subtle aura ring */}
+            <div className="absolute -inset-4 rounded-[2.4rem] bg-gradient-to-tr from-sky-500/30 via-indigo-500/20 to-emerald-500/30 blur-2xl opacity-75" />
+            <div className="relative w-full h-full rounded-[2rem] p-[2px] bg-gradient-to-b from-sky-400/70 via-indigo-500/40 to-emerald-400/60 shadow-2xl overflow-hidden">
+              <div className="w-full h-full rounded-[1.9rem] overflow-hidden bg-slate-950">
+                <img
+                  src="/photo.jpg"
+                  alt="Mohanram C — ECE Engineer & Developer"
+                  className="w-full h-full object-cover object-top"
                 />
-                <circle cx="50" cy="50" r="2" fill="currentColor" />
-                <path
-                  d="M50 10 L50 30 M50 70 L50 90 M10 50 L30 50 M70 50 L90 50"
-                  stroke="currentColor"
-                  strokeWidth="0.5"
-                />
-              </svg>
+              </div>
             </div>
 
-            <div className="absolute inset-10 rounded-full overflow-hidden glass border-2 border-white/10 p-2 shadow-inner bg-gradient-to-br from-blue-900/20 to-purple-900/20">
-              <div className="w-full h-full rounded-full bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center overflow-hidden relative">
-                <img 
-                  src="/photo.jpg" 
-                  alt="Mohan Ram" 
-                  className="w-full h-full object-cover z-20 absolute inset-0"
-                  onError={(e) => {
-                    (e.target as HTMLElement).style.display = 'none';
-                  }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-blue-600/30 to-transparent z-10"></div>
-                <User className="w-32 h-32 text-white/20 z-0 absolute" />
+            {/* Floating badge top-left */}
+            <div className="hidden sm:flex animate-float absolute -left-8 top-10 glass-strong rounded-2xl px-3.5 py-2.5 items-center gap-2.5 shadow-xl">
+              <span className="w-8 h-8 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center">
+                <Cpu className="w-4 h-4" />
+              </span>
+              <div>
+                <p className="text-[11px] font-bold leading-tight">ESP32 + AI</p>
+                <p className="text-[10px] mono" style={{ color: "var(--muted)" }}>Digital Twin</p>
+              </div>
+            </div>
+
+            {/* Floating badge bottom-right */}
+            <div className="hidden sm:flex animate-float absolute -right-6 bottom-8 glass-strong rounded-2xl px-3.5 py-2.5 items-center gap-2.5 shadow-xl" style={{ animationDelay: "1.4s" }}>
+              <span className="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                <ShieldCheck className="w-4 h-4" />
+              </span>
+              <div>
+                <p className="text-[11px] font-bold leading-tight">6 Shipped Repos</p>
+                <p className="text-[10px] mono" style={{ color: "var(--muted)" }}>@mohan-1018</p>
               </div>
             </div>
           </div>
