@@ -13,6 +13,8 @@ const NAV_LINKS = [
   { name: "Contact", href: "#contact" },
 ];
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -206,7 +208,7 @@ export default function Navbar() {
                 <span className="font-bold text-sm mono">Mohanram_C_Resume.jpg</span>
                 <div className="flex items-center gap-2">
                   <a
-                    href="/resume.jpg"
+                    href={`${BASE}/resume.jpg`}
                     download="Mohanram_C_Resume.jpg"
                     className="px-3.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold text-xs hover:bg-sky-400 transition-colors"
                   >
@@ -222,7 +224,7 @@ export default function Navbar() {
                 </div>
               </div>
               <div className="overflow-auto p-4 bg-black/40">
-                <img src="/resume.jpg" alt="Mohanram C Resume" className="w-full h-auto rounded-lg" />
+                <img src={`${BASE}/resume.jpg`} alt="Mohanram C Resume" className="w-full h-auto rounded-lg" />
               </div>
             </motion.div>
           </motion.div>

@@ -12,6 +12,8 @@ interface ActionItem {
   run: () => void;
 }
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export default function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -80,7 +82,7 @@ export default function CommandPalette() {
       icon: Download,
       run: () => {
         const a = document.createElement("a");
-        a.href = "/resume.jpg";
+        a.href = `${BASE}/resume.jpg`;
         a.download = "Mohanram_C_Resume.jpg";
         a.click();
       },

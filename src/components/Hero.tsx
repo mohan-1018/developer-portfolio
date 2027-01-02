@@ -11,6 +11,8 @@ const ROLES = [
   "Full-Stack Web Developer",
 ];
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export default function Hero() {
   const [roleIdx, setRoleIdx] = useState(0);
 
@@ -97,7 +99,7 @@ export default function Hero() {
               <ArrowDownRight className="w-4 h-4" />
             </a>
             <a
-              href="/resume.jpg"
+              href={`${BASE}/resume.jpg`}
               download="Mohanram_C_Resume.jpg"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl glass font-bold text-sm hover:border-sky-400/60 transition-colors"
             >
@@ -140,7 +142,7 @@ export default function Hero() {
             <div className="relative w-full h-full rounded-[2rem] p-[2px] bg-gradient-to-b from-sky-400/70 via-indigo-500/40 to-emerald-400/60 shadow-2xl overflow-hidden">
               <div className="w-full h-full rounded-[1.9rem] overflow-hidden bg-slate-950">
                 <img
-                  src="/photo.jpg"
+                  src={`${BASE}/photo.jpg`}
                   alt="Mohanram C — ECE Engineer & Developer"
                   className="w-full h-full object-cover object-top"
                 />
