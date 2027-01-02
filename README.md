@@ -1,3 +1,16 @@
+<div align="center">
+
+<a href="https://mohan-1018.github.io/developer-portfolio/">
+  <img src="assets/banner.svg" width="100%" alt="developer-portfolio banner" />
+</a>
+
+<br />
+<a href="https://mohan-1018.github.io/developer-portfolio/"><img src="https://img.shields.io/badge/Launch_Live_Site-0891B2?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Launch Live Site" /></a>
+
+</div>
+
+---
+
 # 🌐 Developer Portfolio — Mohanram C
 
 A modern, responsive personal portfolio built with **Next.js 16, React 19, TypeScript, Tailwind CSS v4, and Framer Motion**, dynamically pulling live repositories from GitHub (`@mohan-1018`).
